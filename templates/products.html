@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MJ's Makeup - Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>MJ's Makeup Collection</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <form method="get" action="/products" style="text-align:center;">
+        <input type="text" name="search" placeholder="Search for makeup..." style="padding:12px; width:350px;">
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    <h2>Our Best Sellers</h2>
+
+    <div class="grid">
+        {% for p in products %}
+        <div class="card">
+            <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}">
+            <h3>{{ p.name }}</h3>
+            <p>₱{{ p.price }}</p>
+            <a href="/add_to_cart/{{ p.id }}" class="btn">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 MJ’s Makeup. All rights reserved.</p>
+</footer>
+</body>
+</html>

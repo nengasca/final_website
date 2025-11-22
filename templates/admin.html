@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #fff0f5; text-align: center; }
+        h1 { color: #d81b60; }
+        table { width: 90%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; }
+        th { background-color: #f8bbd0; }
+        a { text-decoration: none; color: #d81b60; }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <p><a href="{{ url_for('home') }}">← Back to Home</a></p>
+
+    <h2>Users</h2>
+    <table>
+        <tr><th>ID</th><th>Username</th></tr>
+        {% for user in users %}
+        <tr><td>{{ user.id }}</td><td>{{ user.username }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Products</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Price</th></tr>
+        {% for product in products %}
+        <tr><td>{{ product.id }}</td><td>{{ product.name }}</td><td>₱{{ product.price }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Orders</h2>
+    <table>
+        <tr><th>ID</th><th>User</th><th>Total</th><th>Status</th></tr>
+        {% for order in orders %}
+        <tr><td>{{ order.id }}</td><td>{{ order.username }}</td><td>₱{{ order.total }}</td><td>{{ order.status }}</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

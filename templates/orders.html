@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>My Orders</h2>
+ <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+{% if orders %}
+    <table>
+        <tr>
+            <th>Buyer</th>
+            <th>Address</th>
+            <th>Postal Code</th>
+            <th>Contact</th>
+            <th>Total (₱)</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.first_name }}
+            <td>{{ order.last_name }}</td>
+            <td>{{ order.address }}</td>
+            <td>{{ order.postal_code }}</td>
+            <td>{{ order.contact }}</td>
+            <td>{{ "%.2f"|format(order.total) }}</td>
+            <td class="status {% if order.status == 'Cancelled' %}cancelled{% else %}confirmed{% endif %}">
+                {{ order.status }}
+            </td>
+            <td>
+                {% if order.status != 'Cancelled' %}
+                <a href="{{ url_for('cancel_order', order_id=order.id) }}" class="cancel-btn">Cancel</a>
+                {% else %}
+                —
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="no-orders">You don’t have any orders yet. <br><a href="{{ url_for('products') }}" class="home-btn">Shop Now</a></p>
+    {% endif %}
+
+    <footer>
+        <p>© 2025 MJ’s Makeup. All rights reserved.</p>
+    </footer>
+</body>
+</html>

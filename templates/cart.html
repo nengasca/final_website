@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart - MJ's Makeup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Your Shopping Cart</h1>
+    <nav>
+         <a href="/">Home</a>
+        <a href="about">About Us</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    {% if cart %}
+    <table style="width:100%; border-collapse: collapse; text-align:center;">
+        <tr style="background-color:#ffb6c1;">
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+        </tr>
+        {% for name, item in cart.items() %}
+        <tr style="border-bottom:1px solid #ddd;">
+            <td>{{ name }}</td>
+            <td>₱{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₱{{ item.price * item.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h3 style="text-align:right;">Total: ₱{{ total }}</h3>
+    <div style="text-align:right;">
+        <a href="/checkout" class="btn">Checkout</a>
+    </div>
+    {% else %}
+    <p style="text-align:center;">Your cart is empty.</p>
+    {% endif %}
+</div>
+
+<footer>
+    <p>© 2025 MJ’s Makeup. All rights reserved.</p>
+</footer>
+</body>
+</html>

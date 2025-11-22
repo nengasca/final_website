@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MJ's Makeup - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+   <header>
+    <h1>Welcome to MJ's Makeup</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="about">About Us</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+   </header>
+
+    <div class="container">
+
+        <form method="get" action="/products" style="text-align:center;">
+            <input type="text" name="search" placeholder="Search for makeup..." style="padding:12px; width:350px;">
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        <section>
+            <p>Welcome to <strong>MJ's Makeup</strong>, where beauty meets confidence. We offer professional makeup services and high-quality beauty products designed to enhance your natural glow. Whether it’s for a special event, a wedding, or your everyday look, we’re here to make you feel your best.</p>
+            <p>✔️ Expert Makeup Services</p>
+            <p>✔️ Long-Lasting, High-Quality Products</p>
+            <p>✔️ Looks Tailored Just for You</p>
+            <p><strong>Discover your perfect look today!</strong></p>
+        </section>
+
+        <div class="featured">
+            <h2>Featured Products</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/velvet.jpg') }}" alt="Velvet Lipstick">
+                    <h3>Velvet Matte Lipstick</h3>
+                    <p>₱499</p>
+                    <a href="/products" class="btn">Shop Now</a>
+                </div>
+
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/mascara.jpg') }}" alt="Mascara">
+                    <h3>Volumizing Mascara</h3>
+                    <p>₱399</p>
+                    <a href="/products" class="btn">Shop Now</a>
+                </div>
+
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/foundation.jpg') }}" alt="Foundation">
+                    <h3>Flawless Foundation</h3>
+                    <p>₱799</p>
+                    <a href="/products" class="btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+<footer>
+    <p>© 2025 MJ’s Makeup. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
